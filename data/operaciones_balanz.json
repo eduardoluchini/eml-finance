@@ -6262,5 +6262,27 @@
     "moneda": "Pesos",
     "mep": 1537.26,
     "abierto": true
+  },
+  {
+    "ticker": "AO27",
+    "tipo_mov": "compra",
+    "fecha": "2026-12-18",
+    "cantidad": 580,
+    "precio": 1710.0,
+    "gastos": 0,
+    "moneda": "Pesos",
+    "mep": 1674.51,
+    "abierto": true
+  },
+  {
+    "ticker": "AE38",
+    "tipo_mov": "compra",
+    "fecha": "2026-12-18",
+    "cantidad": 715,
+    "precio": 1180.0,
+    "gastos": 0,
+    "moneda": "Pesos",
+    "mep": 1674.51,
+    "abierto": true
   }
 ]
