@@ -218,85 +218,95 @@ PORTFOLIO_INICIAL = {
     # Aparecieron USD 129 nuevos (Dólares 0,80 -> 37,25 y Cable 8,53 -> 101,45) sin
     # una operación reportada; probablemente rentas cobradas — pendiente de confirmar.
     # MEP/Cable de la pantalla de Balanz del 07/10 ($1.540,17 / $1.609,75).
-    'fecha': '27/11/2026',
-    # 27/11: posición leída en vivo desde Balanz (mi-cartera) — sin PDF disponible.
-    # DNC3O (Edenor) venció el 22/11 — capital devuelto en USD, desaparece de Corporativos.
-    # AO27 sube a $1.685 (+4,2% vs 13/11). BPOD7 rebota a $1.724,50 (+6,7%).
-    # MEP sube a $1.658,01 (Cable $1.753,67).
-    # Galicia: sin pantalla nueva — se mantienen valores del 13/11, ajustados al MEP actual.
-    # total_ars = Balanz $96.984.898 + Galicia pesos ~$10.0M + Galicia USD al MEP ~$9.5M
-    # + MercadoPago $1.001.968 ≈ $117.500.000.
-    'total_ars': 117500000,
-    'tc_mep': 1658.01,
-    'tc_usd': 1753.67,
+    'fecha': '18/12/2026',
+    # 18/12: posición leída del resumen consolidado de Balanz (ResumenDeCuenta_20261219.pdf,
+    # fecha del resumen 18/12/2026). Se repricearon TODOS los instrumentos de Balanz.
+    # Cambios de CANTIDAD vs 27/11: AO27 9.997 -> 10.577 (+580) y AE38 137 -> 852 (+715).
+    # No se cargaron en el ledger (precio/fecha de ejecución sin confirmar; el ledger
+    # no se actualiza desde el 13/10).
+    # Balanz — Total del resumen: $99.514.208. Efectivo: Pesos -$3.347,73 (descubierto
+    # chico), Dólares USD 137,18, Cable USD 90,04. MEP $1.674,51 / Dólar $1.755,47.
+    # GALICIA: sin pantallas nuevas. Se mantienen cantidades y valores del 27/11; solo
+    # FIMARFDA (fondo en dólares) se revaluó al MEP nuevo (mismo precio en USD).
+    # total_ars: CAMBIO DE CRITERIO. Ahora = suma de instrumentos cargados (Balanz +
+    # fondos Fima de Galicia) + efectivo de Balanz + efectivo de Galicia + MercadoPago.
+    # El total del 27/11 ($117,5M) sumaba el "Total" de Balanz ($96,98M) MÁS Galicia
+    # pesos (~$10M); pero el total de Balanz excede la suma del detalle visible por
+    # ~$10,3-10,5M, que probablemente ya son los fondos Fima en pesos de Galicia
+    # (FIMAPREM/FIMARPLUS/FIMARPE ~$9,8M al 27/11). Es decir, el $117,5M probablemente
+    # contaba ese tramo dos veces. No está confirmado — pendiente de revisar con
+    # pantallas de Galicia.
+    'total_ars': 109334653,
+    'tc_mep': 1674.51,
+    'tc_usd': 1755.47,
     'monedas': {
-        'Pesos': 980558.47,
-        'Dólares': 491.07,
-        'USD Cable': 78.18,
+        'Pesos': -3347.73,
+        'Dólares': 137.18,
+        'USD Cable': 90.04,
     },
     'disponibilidad': {
-        'Balanz Pesos':  {'ars': 980558.47,   'usd': None},
-        'Balanz USD':    {'ars': None,        'usd': 491.07},
-        'Balanz Cable':  {'ars': None,        'usd': 78.18},
+        'Balanz Pesos':  {'ars': -3347.73,    'usd': None},
+        'Balanz USD':    {'ars': None,        'usd': 137.18},
+        'Balanz Cable':  {'ars': None,        'usd': 90.04},
         'Galicia Pesos': {'ars': 504.23,      'usd': None},
         'Galicia USD':   {'ars': None,        'usd': 91.74},
         'MercadoPago':   {'ars': 1001968.00,  'usd': None},
     },
     'instrumentos': {
         'Acciones': [
-            {'ticker': 'BBAR',  'descripcion': 'Banco Frances Escriturales',    'cantidad': 58,  'precio': 5385.00,  'valor': 312330},
-            {'ticker': 'BMA',   'descripcion': 'Banco Macro S.A.',              'cantidad': 45,  'precio': 9225.00,  'valor': 415125},
-            {'ticker': 'GGAL',  'descripcion': 'Grupo Financiero Galicia',      'cantidad': 402, 'precio': 4982.50,  'valor': 2002965},
-            {'ticker': 'PAMP',  'descripcion': 'Pampa Energia',                 'cantidad': 637, 'precio': 4500.00,  'valor': 2866500},
-            {'ticker': 'TGSU2', 'descripcion': 'Transportadora de Gas del Sur', 'cantidad': 83,  'precio': 7385.00,  'valor': 612955},
-            {'ticker': 'YPFD',  'descripcion': 'YPF S.A.',                     'cantidad': 90,  'precio': 5850.00,  'valor': 526500},
+            {'ticker': 'BBAR',  'descripcion': 'Banco Frances Escriturales',    'cantidad': 58,  'precio': 5760.00,  'valor': 334080},
+            {'ticker': 'BMA',   'descripcion': 'Banco Macro S.A.',              'cantidad': 45,  'precio': 10650.00,  'valor': 479250},
+            {'ticker': 'GGAL',  'descripcion': 'Grupo Financiero Galicia',      'cantidad': 402, 'precio': 5590.00,  'valor': 2247180},
+            {'ticker': 'PAMP',  'descripcion': 'Pampa Energia',                 'cantidad': 637, 'precio': 4912.50,  'valor': 3129263},
+            {'ticker': 'TGSU2', 'descripcion': 'Transportadora de Gas del Sur', 'cantidad': 83,  'precio': 8150.00,  'valor': 676450},
+            {'ticker': 'YPFD',  'descripcion': 'YPF S.A.',                     'cantidad': 90,  'precio': 6330.00,  'valor': 569700},
         ],
         'Bonos': [
-            {'ticker': 'AE38',  'descripcion': 'Bono Rep. Argentina USD Step Up 2038', 'cantidad': 137,  'precio': 1112.80, 'valor': 152454},
-            {'ticker': 'AL29',  'descripcion': 'Bono Rep. Argentina USD 1% 2029',      'cantidad': 253,  'precio': 844.70,  'valor': 213709},
-            {'ticker': 'AL30',  'descripcion': 'Bono Rep. Argentina USD Step Up 2030', 'cantidad': 1375, 'precio': 822.00,  'valor': 1130250},
-            {'ticker': 'AL35',  'descripcion': 'Bono Rep. Argentina USD Step Up 2035', 'cantidad': 724,  'precio': 1060.70, 'valor': 767947},
-            {'ticker': 'AL41',  'descripcion': 'Bono Rep. Argentina USD Step Up 2041', 'cantidad': 1137, 'precio': 994.90,  'valor': 1131201},
-            {'ticker': 'AO27',  'descripcion': 'Bono Tesoro Nacional 6% 29/10/27',     'cantidad': 9997, 'precio': 1685.00, 'valor': 16844945},
-            {'ticker': 'AO28',  'descripcion': 'Bono Tesoro Nacional 6% 31/10/28',     'cantidad': 1124, 'precio': 1325.50, 'valor': 1489862},
-            {'ticker': 'BPOD7', 'descripcion': 'Bopreal S.1-D Vto 31/10/27',           'cantidad': 2328, 'precio': 1724.50, 'valor': 4014636},
-            {'ticker': 'GD30',  'descripcion': 'Bonos Rep. Arg. USD Step Up 2030',     'cantidad': 21,   'precio': 852.00,  'valor': 17892},
-            {'ticker': 'GD35',  'descripcion': 'Bonos Rep. Arg. USD Step Up 2035',     'cantidad': 9557, 'precio': 1126.90, 'valor': 10769783},
+            {'ticker': 'AE38',  'descripcion': 'Bono Rep. Argentina USD Step Up 2038', 'cantidad': 852,  'precio': 1184.10, 'valor': 1008853},
+            {'ticker': 'AL29',  'descripcion': 'Bono Rep. Argentina USD 1% 2029',      'cantidad': 253,  'precio': 879.10,  'valor': 222412},
+            {'ticker': 'AL30',  'descripcion': 'Bono Rep. Argentina USD Step Up 2030', 'cantidad': 1375, 'precio': 869.70,  'valor': 1195838},
+            {'ticker': 'AL35',  'descripcion': 'Bono Rep. Argentina USD Step Up 2035', 'cantidad': 724,  'precio': 1137.20, 'valor': 823333},
+            {'ticker': 'AL41',  'descripcion': 'Bono Rep. Argentina USD Step Up 2041', 'cantidad': 1137, 'precio': 1077.00,  'valor': 1224549},
+            {'ticker': 'AO27',  'descripcion': 'Bono Tesoro Nacional 6% 29/10/27',     'cantidad': 10577, 'precio': 1714.00, 'valor': 18128978},
+            {'ticker': 'AO28',  'descripcion': 'Bono Tesoro Nacional 6% 31/10/28',     'cantidad': 1124, 'precio': 1405.20, 'valor': 1579445},
+            {'ticker': 'BPOD7', 'descripcion': 'Bopreal S.1-D Vto 31/10/27',           'cantidad': 2328, 'precio': 1732.10, 'valor': 4032329},
+            {'ticker': 'GD30',  'descripcion': 'Bonos Rep. Arg. USD Step Up 2030',     'cantidad': 21,   'precio': 896.20,  'valor': 18820},
+            {'ticker': 'GD35',  'descripcion': 'Bonos Rep. Arg. USD Step Up 2035',     'cantidad': 9557, 'precio': 1189.10, 'valor': 11364229},
         ],
         'CEDEARs': [
-            {'ticker': 'AAPL', 'descripcion': 'Apple Inc.',                  'cantidad': 36,  'precio': 31500.00, 'valor': 1134000},
-            {'ticker': 'AMD',  'descripcion': 'Advanced Micro Devices',      'cantidad': 19,  'precio': 74225.00, 'valor': 1410275},
-            {'ticker': 'AMZN', 'descripcion': 'Amazon.com Inc.',             'cantidad': 286, 'precio': 3115.00,  'valor': 890890},
-            {'ticker': 'BRKB', 'descripcion': 'Berkshire Hathaway Inc. B',   'cantidad': 6,   'precio': 46460.00, 'valor': 278760},
-            {'ticker': 'DISN', 'descripcion': 'The Walt Disney Company',     'cantidad': 70,  'precio': 18610.00, 'valor': 1302700},
-            {'ticker': 'FDX',  'descripcion': 'FedEx Corporation',           'cantidad': 12,  'precio': 54675.00, 'valor': 656100},
-            {'ticker': 'GLD',  'descripcion': 'SPDR Gold Trust (ETF)',       'cantidad': 160, 'precio': 11830.00, 'valor': 1892800},
-            {'ticker': 'GOOGL','descripcion': 'Alphabet Inc. Class A',       'cantidad': 32,  'precio': 8370.00,  'valor': 267840},
-            {'ticker': 'IBIT', 'descripcion': 'iShares Bitcoin Trust (ETF)', 'cantidad': 197, 'precio': 5955.00,  'valor': 1173135},
-            {'ticker': 'KO',   'descripcion': 'Coca-Cola Company',           'cantidad': 38,  'precio': 34220.00, 'valor': 1300360},
-            {'ticker': 'MELI', 'descripcion': 'MercadoLibre Inc.',           'cantidad': 33,  'precio': 22430.00, 'valor': 740190},
-            {'ticker': 'META', 'descripcion': 'Meta Platforms Inc.',         'cantidad': 26,  'precio': 46040.00, 'valor': 1197040},
-            {'ticker': 'MSFT', 'descripcion': 'Microsoft Corporation',       'cantidad': 11,  'precio': 28980.00, 'valor': 318780},
-            {'ticker': 'NVDA', 'descripcion': 'NVIDIA Corporation',          'cantidad': 80,  'precio': 10990.00, 'valor': 879200},
-            {'ticker': 'PFE',  'descripcion': 'Pfizer Inc.',                 'cantidad': 35,  'precio': 12520.00, 'valor': 438200},
-            {'ticker': 'QQQ',  'descripcion': 'Invesco QQQ Trust (ETF)',     'cantidad': 44,  'precio': 57150.00, 'valor': 2514600},
-            {'ticker': 'SLV',  'descripcion': 'iShares Silver Trust (ETF)',  'cantidad': 77,  'precio': 11580.00, 'valor': 891660},
-            {'ticker': 'SMH',  'descripcion': 'VanEck Semiconductor ETF',    'cantidad': 35,  'precio': 15370.00, 'valor': 537950},
-            {'ticker': 'SPY',  'descripcion': 'SPDR S&P 500 ETF',            'cantidad': 262, 'precio': 21410.00, 'valor': 5609420},
-            {'ticker': 'TSLA', 'descripcion': 'Tesla Inc.',                  'cantidad': 29,  'precio': 46680.00, 'valor': 1353720},
-            {'ticker': 'XLE',  'descripcion': 'Energy Select Sector SPDR',   'cantidad': 14,  'precio': 54375.00, 'valor': 761250},
+            {'ticker': 'AAPL', 'descripcion': 'Apple Inc.',                  'cantidad': 36,  'precio': 29460.00, 'valor': 1060560},
+            {'ticker': 'AMD',  'descripcion': 'Advanced Micro Devices',      'cantidad': 19,  'precio': 89350.00, 'valor': 1697650},
+            {'ticker': 'AMZN', 'descripcion': 'Amazon.com Inc.',             'cantidad': 286, 'precio': 3207.50,  'valor': 917345},
+            {'ticker': 'BRKB', 'descripcion': 'Berkshire Hathaway Inc. B',   'cantidad': 6,   'precio': 45860.00, 'valor': 275160},
+            {'ticker': 'DISN', 'descripcion': 'The Walt Disney Company',     'cantidad': 70,  'precio': 18750.00, 'valor': 1312500},
+            {'ticker': 'FDX',  'descripcion': 'FedEx Corporation',           'cantidad': 12,  'precio': 52600.00, 'valor': 631200},
+            {'ticker': 'GLD',  'descripcion': 'SPDR Gold Trust (ETF)',       'cantidad': 160, 'precio': 11700.00, 'valor': 1872000},
+            {'ticker': 'GOOGL','descripcion': 'Alphabet Inc. Class A',       'cantidad': 32,  'precio': 8535.00,  'valor': 273120},
+            {'ticker': 'IBIT', 'descripcion': 'iShares Bitcoin Trust (ETF)', 'cantidad': 197, 'precio': 4517.50,  'valor': 889948},
+            {'ticker': 'KO',   'descripcion': 'Coca-Cola Company',           'cantidad': 38,  'precio': 32620.00, 'valor': 1239560},
+            {'ticker': 'MELI', 'descripcion': 'MercadoLibre Inc.',           'cantidad': 33,  'precio': 21170.00, 'valor': 698610},
+            {'ticker': 'META', 'descripcion': 'Meta Platforms Inc.',         'cantidad': 26,  'precio': 51875.00, 'valor': 1348750},
+            {'ticker': 'MSFT', 'descripcion': 'Microsoft Corporation',       'cantidad': 11,  'precio': 26340.00, 'valor': 289740},
+            {'ticker': 'NVDA', 'descripcion': 'NVIDIA Corporation',          'cantidad': 80,  'precio': 10250.00, 'valor': 820000},
+            {'ticker': 'PFE',  'descripcion': 'Pfizer Inc.',                 'cantidad': 35,  'precio': 11270.00, 'valor': 394450},
+            {'ticker': 'QQQ',  'descripcion': 'Invesco QQQ Trust (ETF)',     'cantidad': 44,  'precio': 59175.00, 'valor': 2603700},
+            {'ticker': 'SLV',  'descripcion': 'iShares Silver Trust (ETF)',  'cantidad': 77,  'precio': 11220.00, 'valor': 863940},
+            {'ticker': 'SMH',  'descripcion': 'VanEck Semiconductor ETF',    'cantidad': 35,  'precio': 16400.00, 'valor': 574000},
+            {'ticker': 'SPY',  'descripcion': 'SPDR S&P 500 ETF',            'cantidad': 262, 'precio': 21200.00, 'valor': 5554400},
+            {'ticker': 'TSLA', 'descripcion': 'Tesla Inc.',                  'cantidad': 29,  'precio': 45720.00, 'valor': 1325880},
+            {'ticker': 'XLE',  'descripcion': 'Energy Select Sector SPDR',   'cantidad': 14,  'precio': 52575.00, 'valor': 736050},
         ],
         'Corporativos': [
             # DNC3O (Edenor) venció el 22/11/2026 — capital devuelto, ya no aparece.
-            {'ticker': 'LMS7O', 'descripcion': 'ON Aluar S.7 Vto 12/10/28',             'cantidad': 350,  'precio': 1170.00, 'valor': 409500},
-            {'ticker': 'TTCDO', 'descripcion': 'ON Tecpetrol 7.625% Vto 11/2030 USD',   'cantidad': 1000, 'precio': 1704.70, 'valor': 1704700},
-            {'ticker': 'VSCVO', 'descripcion': 'ON Vista Energy 8.5% Vto 06/2033 USD',  'cantidad': 2000, 'precio': 1773.00, 'valor': 3546000},
-            {'ticker': 'YMCJO', 'descripcion': 'ON YPF REGS 1.5% Vto 30/09/2033',      'cantidad': 2537, 'precio': 1590.00, 'valor': 4033830},
+            {'ticker': 'LMS7O', 'descripcion': 'ON Aluar S.7 Vto 12/10/28',             'cantidad': 350,  'precio': 1159.70, 'valor': 405895},
+            {'ticker': 'TTCDO', 'descripcion': 'ON Tecpetrol 7.625% Vto 11/2030 USD',   'cantidad': 1000, 'precio': 1747.00, 'valor': 1747000},
+            {'ticker': 'VSCVO', 'descripcion': 'ON Vista Energy 8.5% Vto 06/2033 USD',  'cantidad': 2000, 'precio': 1765.00, 'valor': 3530000},
+            {'ticker': 'YMCJO', 'descripcion': 'ON YPF REGS 1.5% Vto 30/09/2033',      'cantidad': 2537, 'precio': 1655.00, 'valor': 4198735},
         ],
         'Fondos': [
-            {'ticker': 'BRTA',     'descripcion': 'Renta Mixta Clase A (Balanz)',                  'cantidad': 1227.43,    'precio': 740.434502,  'valor': 908828,  'fuente': 'Balanz', 'moneda': 'ARS'},
-            {'ticker': 'LECAPSA',  'descripcion': 'Lecaps Clase A (Balanz)',                       'cantidad': 2387292.45, 'precio': 2.221301,    'valor': 5302895, 'fuente': 'Balanz', 'moneda': 'ARS'},
-            {'ticker': 'BAHUSDA',  'descripcion': 'Corporativo Clase A (Balanz)',                  'cantidad': 4445.58,    'precio': 1.401386,    'valor': 6230,    'fuente': 'Balanz', 'moneda': 'USD'},
+            {'ticker': 'BRTA',     'descripcion': 'Renta Mixta Clase A (Balanz)',                  'cantidad': 1227.43, 'precio': 766.45, 'valor': 940759,  'fuente': 'Balanz', 'moneda': 'ARS'},
+            {'ticker': 'LECAPSA',  'descripcion': 'Lecaps Clase A (Balanz)',                       'cantidad': 2387292.45, 'precio': 2.256334, 'valor': 5386529, 'fuente': 'Balanz', 'moneda': 'ARS'},
+            {'ticker': 'BAHUSDA',  'descripcion': 'Corporativo Clase A (Balanz)',                  'cantidad': 4445.58, 'precio': 1.411514, 'valor': 6275,    'fuente': 'Balanz', 'moneda': 'USD'},
             {'ticker': 'FIMAPREM', 'descripcion': 'Fima Premium Clase A (Galicia)',                'cantidad': 89335.71,   'precio': 87.186892,   'valor': 7788903, 'fuente': 'Galicia', 'moneda': 'ARS'},
             {'ticker': 'FIMARPLUS','descripcion': 'Fima Renta Plus Clase A (Galicia)',             'cantidad': 1068.94,    'precio': 1001.100859, 'valor': 1070117, 'fuente': 'Galicia', 'moneda': 'ARS'},
             {'ticker': 'FIMARPE',  'descripcion': 'Fima Renta En Pesos Clase A (Galicia)',         'cantidad': 4748.89,    'precio': 204.877848,  'valor': 972942,  'fuente': 'Galicia', 'moneda': 'ARS'},
